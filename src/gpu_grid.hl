@@ -1,0 +1,65 @@
+// Multi-device Vulkan GPU execution with deterministic wgsl_simd fallback
+// and CPU oracle verification.
+
+fn cpu_matmul_oracle(left: List<List<Real>>, right: List<List<Real>>) -> List<List<Real>> {
+    let rows: Integer = std::list::len(left);
+    let inner: Integer = std::list::len(right);
+    let cols: Integer = std::list::len(right[0]);
+    let out: List<List<Real>> = std::list::with_capacity(rows);
+    let i: Integer = 0;
+    while i < rows {
+        let row: List<Real> = std::list::with_capacity(cols);
+        let j: Integer = 0;
+        while j < cols {
+            let acc: Real = 0.0;
+            let k: Integer = 0;
+            while k < inner {
+                acc = acc + left[i][k] * right[k][j];
+                k = k + 1;
+            }
+            let _ = std::list::push(row, acc);
+            j = j + 1;
+        }
+        let _ = std::list::push(out, row);
+        i = i + 1;
+    }
+    return out;
+}
+
+fn max_abs_diff(a: List<List<Real>>, b: List<List<Real>>) -> Real {
+    let rows: Integer = std::list::len(a);
+    let cols: Integer = std::list::len(a[0]);
+    let max_err: Real = 0.0;
+    let i: Integer = 0;
+    while i < rows {
+        let j: Integer = 0;
+        while j < cols {
+            let diff: Real = std::math::fabs(a[i][j] - b[i][j]);
+            if diff > max_err {
+                max_err = diff;
+            }
+            j = j + 1;
+        }
+        i = i + 1;
+    }
+    return max_err;
+}
+
+fn run_multi_device_or_fallback(
+    left: List<List<Real>>,
+    right: List<List<Real>>,
+    devices: List<Integer>,
+    weights: List<Real>
+) -> List<List<Real>> {
+    let res = std::gpu::matmul_multi_device(left, right, devices, weights);
+    match res {
+        case Ok(mat): {
+            return mat;
+        }
+        case Error(err): {
+            // Deterministic fallback to single-device / wgsl_simd backend.
+            print("[fallback] matmul_multi_device unavailable (" + err + "); using std::gpu::matmul");
+            return std::gpu::matmul(left, right);
+        }
+    }
+}

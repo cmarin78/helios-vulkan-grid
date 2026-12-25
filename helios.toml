@@ -1,0 +1,8 @@
+[package]
+name = "helios-vulkan-grid"
+version = "0.1.0"
+authors = ["Your Name"]
+description = "A Helios project"
+
+[entry]
+main = "src/main.hl"

@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1328 448" width="100%" preserveAspectRatio="xMidYMid meet" style="max-width:1328px;height:auto" data-helios-kind="subplots" data-helios-title="Helios v4.13.1 Multi-Device Vulkan Compute (256x256)" data-helios-theme="dark" role="img" aria-label="Helios v4.13.1 Multi-Device Vulkan Compute (256x256)">
+<style>
+:root, svg {
+  --bg: #0d1117;
+  --surface: #161b22;
+  --text: #e6edf3;
+  --text-muted: #8b949e;
+  --grid: #21262d;
+  --border: #30363d;
+  --series-1: #22d3ee;
+  --series-2: #a3e635;
+  --series-3: #fb923c;
+  --series-4: #f472b6;
+  --series-5: #38bdf8;
+}
+.helios-bg { fill: #0d1117; fill: var(--bg); }
+.helios-text { fill: #e6edf3; fill: var(--text); font-family: "Helvetica Neue", Arial, sans-serif; }
+.helios-text-muted { fill: #8b949e; fill: var(--text-muted); font-family: "Helvetica Neue", Arial, sans-serif; }
+.helios-axis { stroke: #e6edf3; stroke: var(--text); stroke-width: 1; }
+.helios-grid { stroke: #21262d; stroke: var(--grid); stroke-width: 0.5; }
+.helios-border { stroke: #30363d; stroke: var(--border); stroke-width: 1; }
+.helios-surface { fill: #161b22; fill: var(--surface); stroke: #30363d; stroke: var(--border); }
+.helios-separator { stroke: #0d1117; stroke: var(--bg); }
+.helios-panel-label { fill: #e6edf3; fill: var(--text); font-family: "Helvetica Neue", Arial, sans-serif; font-size: 13px; font-weight: 700; }
+</style>
+<title>Helios v4.13.1 Multi-Device Vulkan Compute (256x256)</title>
+<desc>Figure of panels: n = 2, 2 columns, 1 rows</desc>
+<rect width="100%" height="100%" fill="#ffffff" class="helios-bg" />
+<text x="664.00" y="35.00" text-anchor="middle" font-size="20" font-family="sans-serif" fill="#1f2937" class="helios-text">Helios v4.13.1 Multi-Device Vulkan Compute (256x256)</text>
+<svg x="16.00" y="72.00" width="640.00" height="360.00" viewBox="0 0 640 360" data-helios-kind="bar" data-helios-title="Helios Matmul Throughput (GFLOP/s): Multi-GPU [0,1] vs Single-GPU [0] vs CPU">
+
+
+<title>Helios Matmul Throughput (GFLOP/s): Multi-GPU [0,1] vs Single-GPU [0] vs CPU</title>
+<desc>Bar chart: n = 3, min = 0.05, max = 7.82</desc>
+<rect width="100%" height="100%" fill="#ffffff" class="helios-bg" />
+<line x1="64.00" y1="312.00" x2="616.00" y2="312.00" stroke="#e5e7eb" class="helios-grid" stroke-width="1" />
+<line x1="60.00" y1="312.00" x2="64.00" y2="312.00" stroke="#cbd5e1" class="helios-border" stroke-width="1" />
+<text x="56.00" y="316.00" text-anchor="end" font-size="11" font-family="sans-serif" fill="#6b7280" class="helios-text-muted">0</text>
+<line x1="64.00" y1="246.50" x2="616.00" y2="246.50" stroke="#e5e7eb" class="helios-grid" stroke-width="1" />
+<line x1="60.00" y1="246.50" x2="64.00" y2="246.50" stroke="#cbd5e1" class="helios-border" stroke-width="1" />
+<text x="56.00" y="250.50" text-anchor="end" font-size="11" font-family="sans-serif" fill="#6b7280" class="helios-text-muted">2</text>
+<line x1="64.00" y1="181.00" x2="616.00" y2="181.00" stroke="#e5e7eb" class="helios-grid" stroke-width="1" />
+<line x1="60.00" y1="181.00" x2="64.00" y2="181.00" stroke="#cbd5e1" class="helios-border" stroke-width="1" />
+<text x="56.00" y="185.00" text-anchor="end" font-size="11" font-family="sans-serif" fill="#6b7280" class="helios-text-muted">4</text>
+<line x1="64.00" y1="115.50" x2="616.00" y2="115.50" stroke="#e5e7eb" class="helios-grid" stroke-width="1" />
+<line x1="60.00" y1="115.50" x2="64.00" y2="115.50" stroke="#cbd5e1" class="helios-border" stroke-width="1" />
+<text x="56.00" y="119.50" text-anchor="end" font-size="11" font-family="sans-serif" fill="#6b7280" class="helios-text-muted">6</text>
+<rect x="100.80" y="71.55" width="110.40" height="240.45" fill="var(--series-1)" data-helios-index="0" data-helios-value="7.342091915663088" data-helios-label="1">
+<title>x: 1, y: 7.342091915663088</title></rect>
+<text x="156.00" y="330.00" text-anchor="middle" font-size="12" font-family="sans-serif" fill="#1f2937" class="helios-text">1</text>
+<rect x="284.80" y="56.00" width="110.40" height="256.00" fill="var(--series-1)" data-helios-index="1" data-helios-value="7.8169250065695435" data-helios-label="2">
+<title>x: 2, y: 7.8169250065695435</title></rect>
+<text x="340.00" y="330.00" text-anchor="middle" font-size="12" font-family="sans-serif" fill="#1f2937" class="helios-text">2</text>
+<rect x="468.80" y="310.52" width="110.40" height="1.48" fill="var(--series-1)" data-helios-index="2" data-helios-value="0.04503962531970571" data-helios-label="3">
+<title>x: 3, y: 0.04503962531970571</title></rect>
+<text x="524.00" y="330.00" text-anchor="middle" font-size="12" font-family="sans-serif" fill="#1f2937" class="helios-text">3</text>
+<text x="340" y="24" text-anchor="middle" font-size="18" font-family="sans-serif" fill="#1f2937" class="helios-text">Helios Matmul Throughput (GFLOP/s): Multi-GPU [0,1] vs Single-GPU [0] vs CPU</text>
+<line x1="64" y1="312" x2="616" y2="312" stroke="#1f2937" class="helios-axis" stroke-width="1.5" />
+<line x1="64" y1="56" x2="64" y2="312" stroke="#1f2937" class="helios-axis" stroke-width="1.5" />
+</svg>
+<text x="24.00" y="90.00" font-size="13" fill="#1f2937" class="helios-panel-label" data-helios-panel-label="A. Measured Throughput (GFLOP/s)">A. Measured Throughput (GFLOP/s)</text>
+<svg x="672.00" y="72.00" width="640.00" height="360.00" viewBox="0 0 640 360" data-helios-kind="bar" data-helios-title="Multi-Device Partition Weights (%): Device 0 (RTX 4060 Ti) vs Device 1 (RX 6700 XT)">
+
+
+<title>Multi-Device Partition Weights (%): Device 0 (RTX 4060 Ti) vs Device 1 (RX 6700 XT)</title>
+<desc>Bar chart: n = 2, min = 35, max = 65</desc>
+<rect width="100%" height="100%" fill="#ffffff" class="helios-bg" />
+<line x1="64.00" y1="312.00" x2="616.00" y2="312.00" stroke="#e5e7eb" class="helios-grid" stroke-width="1" />
+<line x1="60.00" y1="312.00" x2="64.00" y2="312.00" stroke="#cbd5e1" class="helios-border" stroke-width="1" />
+<text x="56.00" y="316.00" text-anchor="end" font-size="11" font-family="sans-serif" fill="#6b7280" class="helios-text-muted">0</text>
+<line x1="64.00" y1="272.62" x2="616.00" y2="272.62" stroke="#e5e7eb" class="helios-grid" stroke-width="1" />
+<line x1="60.00" y1="272.62" x2="64.00" y2="272.62" stroke="#cbd5e1" class="helios-border" stroke-width="1" />
+<text x="56.00" y="276.62" text-anchor="end" font-size="11" font-family="sans-serif" fill="#6b7280" class="helios-text-muted">10</text>
+<line x1="64.00" y1="233.23" x2="616.00" y2="233.23" stroke="#e5e7eb" class="helios-grid" stroke-width="1" />
+<line x1="60.00" y1="233.23" x2="64.00" y2="233.23" stroke="#cbd5e1" class="helios-border" stroke-width="1" />
+<text x="56.00" y="237.23" text-anchor="end" font-size="11" font-family="sans-serif" fill="#6b7280" class="helios-text-muted">20</text>
+<line x1="64.00" y1="193.85" x2="616.00" y2="193.85" stroke="#e5e7eb" class="helios-grid" stroke-width="1" />
+<line x1="60.00" y1="193.85" x2="64.00" y2="193.85" stroke="#cbd5e1" class="helios-border" stroke-width="1" />
+<text x="56.00" y="197.85" text-anchor="end" font-size="11" font-family="sans-serif" fill="#6b7280" class="helios-text-muted">30</text>
+<line x1="64.00" y1="154.46" x2="616.00" y2="154.46" stroke="#e5e7eb" class="helios-grid" stroke-width="1" />
+<line x1="60.00" y1="154.46" x2="64.00" y2="154.46" stroke="#cbd5e1" class="helios-border" stroke-width="1" />
+<text x="56.00" y="158.46" text-anchor="end" font-size="11" font-family="sans-serif" fill="#6b7280" class="helios-text-muted">40</text>
+<line x1="64.00" y1="115.08" x2="616.00" y2="115.08" stroke="#e5e7eb" class="helios-grid" stroke-width="1" />
+<line x1="60.00" y1="115.08" x2="64.00" y2="115.08" stroke="#cbd5e1" class="helios-border" stroke-width="1" />
+<text x="56.00" y="119.08" text-anchor="end" font-size="11" font-family="sans-serif" fill="#6b7280" class="helios-text-muted">50</text>
+<line x1="64.00" y1="75.69" x2="616.00" y2="75.69" stroke="#e5e7eb" class="helios-grid" stroke-width="1" />
+<line x1="60.00" y1="75.69" x2="64.00" y2="75.69" stroke="#cbd5e1" class="helios-border" stroke-width="1" />
+<text x="56.00" y="79.69" text-anchor="end" font-size="11" font-family="sans-serif" fill="#6b7280" class="helios-text-muted">60</text>
+<rect x="119.20" y="56.00" width="165.60" height="256.00" fill="var(--series-1)" data-helios-index="0" data-helios-value="65" data-helios-label="1">
+<title>x: 1, y: 65</title></rect>
+<text x="202.00" y="330.00" text-anchor="middle" font-size="12" font-family="sans-serif" fill="#1f2937" class="helios-text">1</text>
+<rect x="395.20" y="174.15" width="165.60" height="137.85" fill="var(--series-1)" data-helios-index="1" data-helios-value="35" data-helios-label="2">
+<title>x: 2, y: 35</title></rect>
+<text x="478.00" y="330.00" text-anchor="middle" font-size="12" font-family="sans-serif" fill="#1f2937" class="helios-text">2</text>
+<text x="340" y="24" text-anchor="middle" font-size="18" font-family="sans-serif" fill="#1f2937" class="helios-text">Multi-Device Partition Weights (%): Device 0 (RTX 4060 Ti) vs Device 1 (RX 6700 XT)</text>
+<line x1="64" y1="312" x2="616" y2="312" stroke="#1f2937" class="helios-axis" stroke-width="1.5" />
+<line x1="64" y1="56" x2="64" y2="312" stroke="#1f2937" class="helios-axis" stroke-width="1.5" />
+</svg>
+<text x="680.00" y="90.00" font-size="13" fill="#1f2937" class="helios-panel-label" data-helios-panel-label="B. Weighted Partition Balance (%)">B. Weighted Partition Balance (%)</text>
+</svg>

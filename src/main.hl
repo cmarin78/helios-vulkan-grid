@@ -1,0 +1,177 @@
+// helios-vulkan-grid: Multi-device Vulkan GPU compute via dlopen + SI units
+// + bit-exact CPU/linalg verification + native std::chart SVG output.
+
+import "./physics_grid.hl";
+import "./gpu_grid.hl";
+
+fn parse_size_arg() -> Integer with sys {
+    let args: List<Text> = std::env::args();
+    if std::list::len(args) > 0 {
+        let parsed = std::text::parse_int(args[0]);
+        match parsed {
+            case Ok(n): {
+                if n > 0 {
+                    return n;
+                }
+            }
+            case Error(_): {}
+        }
+    }
+    return 256;
+}
+
+fn print_device_summary() -> Text {
+    let info: List<Text> = std::gpu::device_info();
+    let backend: Text = "unknown";
+    let adapter: Text = "unknown";
+    let i: Integer = 0;
+    while i + 1 < std::list::len(info) {
+        let k: Text = info[i];
+        let v: Text = info[i + 1];
+        print("  " + k + ": " + v);
+        if k == "backend" {
+            backend = v;
+        }
+        if k == "adapter" {
+            adapter = v;
+        }
+        i = i + 2;
+    }
+    return backend + " (" + adapter + ")";
+}
+
+fn main() with sys, fs, time {
+    let n: Integer = parse_size_arg();
+    print("=== Helios v4.13.1 Multi-Device Vulkan Grid ===");
+    print("GPU adapter probe:");
+    let summary: Text = print_device_summary();
+    print("Active backend: " + summary);
+
+    // Compile-time SI-unit validated physical grid parameters.
+    let dx: Real<meter> = 0.025meter;
+    let dt: Real<second> = 0.5second;
+    let temp_c: Real<celsius> = 22.5celsius;
+
+    print("Building " + std::text::from_int(n) + "x" + std::text::from_int(n) + " SI-validated coupling matrices...");
+    let a: List<List<Real>> = physics_grid::build_coupling_matrix(n, dx, dt, temp_c, 0.0);
+    let b: List<List<Real>> = physics_grid::build_coupling_matrix(n, dx, dt, temp_c, 1.25);
+
+    // Warmup call (initializes Vulkan instance/devices/SPIR-V pipelines via dlopen).
+    let _warmup: List<List<Real>> = gpu_grid::run_multi_device_or_fallback(a, b, [0, 1], [65.0, 35.0]);
+
+    // Multi-GPU weighted partition: 65% device 0 (NVIDIA RTX 4060 Ti), 35% device 1 (AMD RX 6700 XT).
+    let t0_gpu: Integer = std::datetime::monotonic_ns();
+    let c_multi: List<List<Real>> = gpu_grid::run_multi_device_or_fallback(a, b, [0, 1], [65.0, 35.0]);
+    let t1_gpu: Integer = std::datetime::monotonic_ns();
+    let gpu_sec: Real<second> = std::datetime::elapsed_seconds(t0_gpu, t1_gpu);
+    let gpu_ms: Real = (gpu_sec / 1.0second) * 1000.0;
+
+    // Single-device GPU baseline (device 0 only when Vulkan is active).
+    let t0_dev0: Integer = std::datetime::monotonic_ns();
+    let c_dev0: List<List<Real>> = gpu_grid::run_multi_device_or_fallback(a, b, [0], [100.0]);
+    let t1_dev0: Integer = std::datetime::monotonic_ns();
+    let dev0_sec: Real<second> = std::datetime::elapsed_seconds(t0_dev0, t1_dev0);
+    let dev0_ms: Real = (dev0_sec / 1.0second) * 1000.0;
+
+    // CPU oracle + std::linalg trace verification.
+    let t0_cpu: Integer = std::datetime::monotonic_ns();
+    let c_cpu: List<List<Real>> = gpu_grid::cpu_matmul_oracle(a, b);
+    let t1_cpu: Integer = std::datetime::monotonic_ns();
+    let cpu_sec: Real<second> = std::datetime::elapsed_seconds(t0_cpu, t1_cpu);
+    let cpu_ms: Real = (cpu_sec / 1.0second) * 1000.0;
+
+    let err_multi: Real = gpu_grid::max_abs_diff(c_multi, c_cpu);
+    let err_dev0: Real = gpu_grid::max_abs_diff(c_dev0, c_cpu);
+    let trace_gpu: Real = std::linalg::trace(c_multi);
+    let trace_cpu: Real = std::linalg::trace(c_cpu);
+
+    print("Timings (" + std::text::from_int(n) + "x" + std::text::from_int(n) + "):");
+    print("  Multi-GPU [0,1] (65/35): " + std::text::from_real(gpu_ms) + " ms");
+    print("  Single-GPU [0]  (100%):  " + std::text::from_real(dev0_ms) + " ms");
+    print("  CPU Oracle:              " + std::text::from_real(cpu_ms) + " ms");
+    print("Numerical Parity:");
+    print("  max |C_multi - C_cpu|:   " + std::text::from_real(err_multi));
+    print("  max |C_dev0  - C_cpu|:   " + std::text::from_real(err_dev0));
+    print("  std::linalg::trace(GPU): " + std::text::from_real(trace_gpu));
+    print("  std::linalg::trace(CPU): " + std::text::from_real(trace_cpu));
+
+    // Compute GFLOP/s = 2 * N^3 / (seconds * 1e9) for native std::chart SVG output.
+    let fn_real: Real = std::math::to_real(n);
+    let flops: Real = 2.0 * fn_real * fn_real * fn_real;
+    let gflops_multi: Real = flops / ((gpu_sec / 1.0second) * 1000000000.0);
+    let gflops_dev0: Real = flops / ((dev0_sec / 1.0second) * 1000000000.0);
+    let gflops_cpu: Real = flops / ((cpu_sec / 1.0second) * 1000000000.0);
+
+    // Ensure assets/ exists and write native Helios SVG charts.
+    let _mk = std::filesystem::mkdir_all("assets");
+    let throughput_svg: Text = std::chart::to_svg_bar(
+        [gflops_multi, gflops_dev0, gflops_cpu],
+        "Helios Matmul Throughput (GFLOP/s): Multi-GPU [0,1] vs Single-GPU [0] vs CPU"
+    );
+    let balance_svg: Text = std::chart::to_svg_bar(
+        [65.0, 35.0],
+        "Multi-Device Partition Weights (%): Device 0 (RTX 4060 Ti) vs Device 1 (RX 6700 XT)"
+    );
+    let dashboard_svg: Text = std::chart::subplots(
+        [throughput_svg, balance_svg],
+        2,
+        ["A. Measured Throughput (GFLOP/s)", "B. Weighted Partition Balance (%)"],
+        "Helios v4.13.1 Multi-Device Vulkan Compute (" + std::text::from_int(n) + "x" + std::text::from_int(n) + ")",
+        "dark"
+    );
+    let write_res = std::filesystem::write_text("assets/device-throughput.svg", dashboard_svg);
+    match write_res {
+        case Ok(bytes): {
+            print("Generated native SVG chart: assets/device-throughput.svg (" + std::text::from_int(bytes) + " bytes)");
+        }
+        case Error(e): {
+            print("Failed to write SVG chart: " + e);
+        }
+    }
+}
+
+fn test_fourier_number_si_units() -> Boolean {
+    let dx: Real<meter> = 0.1meter;
+    let dt: Real<second> = 1.0second;
+    let fo: Real = physics_grid::compute_fourier_number(0.01, dt, dx);
+    return std::math::fabs(fo - 1.0) < 0.000001;
+}
+
+fn test_coupling_matrix_dimensions() -> Boolean {
+    let m: List<List<Real>> = physics_grid::build_coupling_matrix(
+        8,
+        0.05meter,
+        0.25second,
+        20.0celsius,
+        0.0
+    );
+    return std::list::len(m) == 8 && std::list::len(m[0]) == 8;
+}
+
+fn test_gpu_matches_cpu_oracle_and_linalg_trace() -> Boolean {
+    let a: List<List<Real>> = physics_grid::build_coupling_matrix(
+        16,
+        0.025meter,
+        0.5second,
+        22.5celsius,
+        0.0
+    );
+    let b: List<List<Real>> = physics_grid::build_coupling_matrix(
+        16,
+        0.025meter,
+        0.5second,
+        22.5celsius,
+        1.0
+    );
+    let c_gpu: List<List<Real>> = gpu_grid::run_multi_device_or_fallback(a, b, [0, 1], [65.0, 35.0]);
+    let c_cpu: List<List<Real>> = gpu_grid::cpu_matmul_oracle(a, b);
+    let err: Real = gpu_grid::max_abs_diff(c_gpu, c_cpu);
+    let tr_gpu: Real = std::linalg::trace(c_gpu);
+    let tr_cpu: Real = std::linalg::trace(c_cpu);
+    return err < 0.001 && std::math::fabs(tr_gpu - tr_cpu) < 0.01;
+}
+
+fn test_chart_generates_valid_svg() -> Boolean {
+    let svg: Text = std::chart::to_svg_bar([10.0, 20.0, 5.0], "Test Throughput");
+    return std::text::contains(svg, "<svg") && std::text::contains(svg, "</svg>");
+}

@@ -1,0 +1,44 @@
+// Standalone benchmark harness for Helios Vulkan GPU vs Helios wgsl_simd CPU.
+// Usage: helios-bench <matrix_size> <iterations>
+
+import "./physics_grid.hl";
+import "./gpu_grid.hl";
+
+fn main() with sys, time {
+    let args: List<Text> = std::env::args();
+    let n: Integer = 512;
+    let iters: Integer = 5;
+    if std::list::len(args) > 0 {
+        match std::text::parse_int(args[0]) {
+            case Ok(v): { if v > 0 { n = v; } }
+            case Error(_): {}
+        }
+    }
+    if std::list::len(args) > 1 {
+        match std::text::parse_int(args[1]) {
+            case Ok(v): { if v > 0 { iters = v; } }
+            case Error(_): {}
+        }
+    }
+
+    let a: List<List<Real>> = physics_grid::build_coupling_matrix(n, 0.025meter, 0.5second, 22.5celsius, 0.0);
+    let b: List<List<Real>> = physics_grid::build_coupling_matrix(n, 0.025meter, 0.5second, 22.5celsius, 1.25);
+
+    // Warmup
+    let _w: List<List<Real>> = gpu_grid::run_multi_device_or_fallback(a, b, [0, 1], [65.0, 35.0]);
+
+    let t0: Integer = std::datetime::monotonic_ns();
+    let k: Integer = 0;
+    let last: List<List<Real>> = a;
+    while k < iters {
+        last = gpu_grid::run_multi_device_or_fallback(a, b, [0, 1], [65.0, 35.0]);
+        k = k + 1;
+    }
+    let t1: Integer = std::datetime::monotonic_ns();
+    let elapsed_s: Real<second> = std::datetime::elapsed_seconds(t0, t1);
+    let total_ms: Real = (elapsed_s / 1.0second) * 1000.0;
+    let per_iter_ms: Real = total_ms / std::math::to_real(iters);
+    let tr: Real = std::linalg::trace(last);
+
+    print("N=" + std::text::from_int(n) + " iters=" + std::text::from_int(iters) + " total_ms=" + std::text::from_real(total_ms) + " per_iter_ms=" + std::text::from_real(per_iter_ms) + " trace=" + std::text::from_real(tr));
+}

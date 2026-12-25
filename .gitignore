@@ -1,0 +1,6 @@
+# The build of the platform.
+target/
+
+# The editor's noise.
+.DS_Store
+*.swp
