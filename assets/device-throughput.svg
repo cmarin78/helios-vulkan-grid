@@ -31,28 +31,40 @@
 
 
 <title>Helios Matmul Throughput (GFLOP/s): Multi-GPU [0,1] vs Single-GPU [0] vs CPU</title>
-<desc>Bar chart: n = 3, min = 0.05, max = 7.82</desc>
+<desc>Bar chart: n = 3, min = 0.04, max = 7.16</desc>
 <rect width="100%" height="100%" fill="#ffffff" class="helios-bg" />
 <line x1="64.00" y1="312.00" x2="616.00" y2="312.00" stroke="#e5e7eb" class="helios-grid" stroke-width="1" />
 <line x1="60.00" y1="312.00" x2="64.00" y2="312.00" stroke="#cbd5e1" class="helios-border" stroke-width="1" />
 <text x="56.00" y="316.00" text-anchor="end" font-size="11" font-family="sans-serif" fill="#6b7280" class="helios-text-muted">0</text>
-<line x1="64.00" y1="246.50" x2="616.00" y2="246.50" stroke="#e5e7eb" class="helios-grid" stroke-width="1" />
-<line x1="60.00" y1="246.50" x2="64.00" y2="246.50" stroke="#cbd5e1" class="helios-border" stroke-width="1" />
-<text x="56.00" y="250.50" text-anchor="end" font-size="11" font-family="sans-serif" fill="#6b7280" class="helios-text-muted">2</text>
-<line x1="64.00" y1="181.00" x2="616.00" y2="181.00" stroke="#e5e7eb" class="helios-grid" stroke-width="1" />
-<line x1="60.00" y1="181.00" x2="64.00" y2="181.00" stroke="#cbd5e1" class="helios-border" stroke-width="1" />
-<text x="56.00" y="185.00" text-anchor="end" font-size="11" font-family="sans-serif" fill="#6b7280" class="helios-text-muted">4</text>
-<line x1="64.00" y1="115.50" x2="616.00" y2="115.50" stroke="#e5e7eb" class="helios-grid" stroke-width="1" />
-<line x1="60.00" y1="115.50" x2="64.00" y2="115.50" stroke="#cbd5e1" class="helios-border" stroke-width="1" />
-<text x="56.00" y="119.50" text-anchor="end" font-size="11" font-family="sans-serif" fill="#6b7280" class="helios-text-muted">6</text>
-<rect x="100.80" y="71.55" width="110.40" height="240.45" fill="var(--series-1)" data-helios-index="0" data-helios-value="7.342091915663088" data-helios-label="1">
-<title>x: 1, y: 7.342091915663088</title></rect>
+<line x1="64.00" y1="276.25" x2="616.00" y2="276.25" stroke="#e5e7eb" class="helios-grid" stroke-width="1" />
+<line x1="60.00" y1="276.25" x2="64.00" y2="276.25" stroke="#cbd5e1" class="helios-border" stroke-width="1" />
+<text x="56.00" y="280.25" text-anchor="end" font-size="11" font-family="sans-serif" fill="#6b7280" class="helios-text-muted">1</text>
+<line x1="64.00" y1="240.49" x2="616.00" y2="240.49" stroke="#e5e7eb" class="helios-grid" stroke-width="1" />
+<line x1="60.00" y1="240.49" x2="64.00" y2="240.49" stroke="#cbd5e1" class="helios-border" stroke-width="1" />
+<text x="56.00" y="244.49" text-anchor="end" font-size="11" font-family="sans-serif" fill="#6b7280" class="helios-text-muted">2</text>
+<line x1="64.00" y1="204.74" x2="616.00" y2="204.74" stroke="#e5e7eb" class="helios-grid" stroke-width="1" />
+<line x1="60.00" y1="204.74" x2="64.00" y2="204.74" stroke="#cbd5e1" class="helios-border" stroke-width="1" />
+<text x="56.00" y="208.74" text-anchor="end" font-size="11" font-family="sans-serif" fill="#6b7280" class="helios-text-muted">3</text>
+<line x1="64.00" y1="168.98" x2="616.00" y2="168.98" stroke="#e5e7eb" class="helios-grid" stroke-width="1" />
+<line x1="60.00" y1="168.98" x2="64.00" y2="168.98" stroke="#cbd5e1" class="helios-border" stroke-width="1" />
+<text x="56.00" y="172.98" text-anchor="end" font-size="11" font-family="sans-serif" fill="#6b7280" class="helios-text-muted">4</text>
+<line x1="64.00" y1="133.23" x2="616.00" y2="133.23" stroke="#e5e7eb" class="helios-grid" stroke-width="1" />
+<line x1="60.00" y1="133.23" x2="64.00" y2="133.23" stroke="#cbd5e1" class="helios-border" stroke-width="1" />
+<text x="56.00" y="137.23" text-anchor="end" font-size="11" font-family="sans-serif" fill="#6b7280" class="helios-text-muted">5</text>
+<line x1="64.00" y1="97.47" x2="616.00" y2="97.47" stroke="#e5e7eb" class="helios-grid" stroke-width="1" />
+<line x1="60.00" y1="97.47" x2="64.00" y2="97.47" stroke="#cbd5e1" class="helios-border" stroke-width="1" />
+<text x="56.00" y="101.47" text-anchor="end" font-size="11" font-family="sans-serif" fill="#6b7280" class="helios-text-muted">6</text>
+<line x1="64.00" y1="61.72" x2="616.00" y2="61.72" stroke="#e5e7eb" class="helios-grid" stroke-width="1" />
+<line x1="60.00" y1="61.72" x2="64.00" y2="61.72" stroke="#cbd5e1" class="helios-border" stroke-width="1" />
+<text x="56.00" y="65.72" text-anchor="end" font-size="11" font-family="sans-serif" fill="#6b7280" class="helios-text-muted">7</text>
+<rect x="100.80" y="56.00" width="110.40" height="256.00" fill="var(--series-1)" data-helios-index="0" data-helios-value="7.159908612797836" data-helios-label="1">
+<title>x: 1, y: 7.159908612797836</title></rect>
 <text x="156.00" y="330.00" text-anchor="middle" font-size="12" font-family="sans-serif" fill="#1f2937" class="helios-text">1</text>
-<rect x="284.80" y="56.00" width="110.40" height="256.00" fill="var(--series-1)" data-helios-index="1" data-helios-value="7.8169250065695435" data-helios-label="2">
-<title>x: 2, y: 7.8169250065695435</title></rect>
+<rect x="284.80" y="69.79" width="110.40" height="242.21" fill="var(--series-1)" data-helios-index="1" data-helios-value="6.774262333837988" data-helios-label="2">
+<title>x: 2, y: 6.774262333837988</title></rect>
 <text x="340.00" y="330.00" text-anchor="middle" font-size="12" font-family="sans-serif" fill="#1f2937" class="helios-text">2</text>
-<rect x="468.80" y="310.52" width="110.40" height="1.48" fill="var(--series-1)" data-helios-index="2" data-helios-value="0.04503962531970571" data-helios-label="3">
-<title>x: 3, y: 0.04503962531970571</title></rect>
+<rect x="468.80" y="310.41" width="110.40" height="1.59" fill="var(--series-1)" data-helios-index="2" data-helios-value="0.04441397526072302" data-helios-label="3">
+<title>x: 3, y: 0.04441397526072302</title></rect>
 <text x="524.00" y="330.00" text-anchor="middle" font-size="12" font-family="sans-serif" fill="#1f2937" class="helios-text">3</text>
 <text x="340" y="24" text-anchor="middle" font-size="18" font-family="sans-serif" fill="#1f2937" class="helios-text">Helios Matmul Throughput (GFLOP/s): Multi-GPU [0,1] vs Single-GPU [0] vs CPU</text>
 <line x1="64" y1="312" x2="616" y2="312" stroke="#1f2937" class="helios-axis" stroke-width="1.5" />

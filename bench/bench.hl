@@ -1,0 +1,75 @@
+// Standalone benchmark harness for Helios Vulkan GPU vs Helios wgsl_simd CPU.
+// Usage: helios-bench <matrix_size> <iterations>
+
+fn build_matrix(size: Integer, phase_shift: Real) -> List<List<Real>> {
+    let dx: Real<meter> = 0.025meter;
+    let dt: Real<second> = 0.5second;
+    let base_k: Real<kelvin> = std::units::celsius_to_kelvin(22.5celsius);
+    let temp_norm: Real = (base_k / 1.0kelvin) / 300.0;
+    let fo: Real = 0.00012 * (dt / 1.0second) / ((dx / 1.0meter) * (dx / 1.0meter));
+
+    let matrix: List<List<Real>> = std::list::with_capacity(size);
+    let i: Integer = 0;
+    while i < size {
+        let row: List<Real> = std::list::with_capacity(size);
+        let j: Integer = 0;
+        while j < size {
+            let fi: Real = std::math::to_real(i + 1);
+            let fj: Real = std::math::to_real(j + 1);
+            let angle: Real<radian> = ((fi * 0.13 + fj * 0.07 + phase_shift) * 1.0radian);
+            let val: Real = (std::math::sin(angle) * 0.5 + temp_norm) * (1.0 + fo * 0.01);
+            let _ = std::list::push(row, val);
+            j = j + 1;
+        }
+        let _ = std::list::push(matrix, row);
+        i = i + 1;
+    }
+    return matrix;
+}
+
+fn run_matmul(a: List<List<Real>>, b: List<List<Real>>) -> List<List<Real>> {
+    let res = std::gpu::matmul_multi_device(a, b, [0, 1], [65.0, 35.0]);
+    match res {
+        case Ok(m): { return m; }
+        case Error(_): { return std::gpu::matmul(a, b); }
+    }
+}
+
+fn main() with sys, time {
+    let args: List<Text> = std::env::args();
+    let n: Integer = 512;
+    let iters: Integer = 5;
+    if std::list::len(args) > 0 {
+        match std::text::parse_int(args[0]) {
+            case Ok(v): { if v > 0 { n = v; } }
+            case Error(_): {}
+        }
+    }
+    if std::list::len(args) > 1 {
+        match std::text::parse_int(args[1]) {
+            case Ok(v): { if v > 0 { iters = v; } }
+            case Error(_): {}
+        }
+    }
+
+    let a: List<List<Real>> = build_matrix(n, 0.0);
+    let b: List<List<Real>> = build_matrix(n, 1.25);
+
+    // Warmup
+    let _w: List<List<Real>> = run_matmul(a, b);
+
+    let t0: Integer = std::datetime::monotonic_ns();
+    let k: Integer = 0;
+    let last: List<List<Real>> = a;
+    while k < iters {
+        last = run_matmul(a, b);
+        k = k + 1;
+    }
+    let t1: Integer = std::datetime::monotonic_ns();
+    let elapsed_s: Real<second> = std::datetime::elapsed_seconds(t0, t1);
+    let total_ms: Real = (elapsed_s / 1.0second) * 1000.0;
+    let per_iter_ms: Real = total_ms / std::math::to_real(iters);
+    let tr: Real = std::linalg::trace(last);
+
+    print("N=" + std::text::from_int(n) + " iters=" + std::text::from_int(iters) + " total_ms=" + std::text::from_real(total_ms) + " per_iter_ms=" + std::text::from_real(per_iter_ms) + " trace=" + std::text::from_real(tr));
+}

@@ -2,23 +2,23 @@
   "matrix_size": 512,
   "iterations": 5,
   "host_label": "Linux x86_64",
-  "binary_kb": 607.0,
+  "binary_kb": 603.6,
   "helios_vulkan": {
-    "per_iter_ms": 18.223543799999998,
-    "wall_time_s": 0.29,
-    "max_rss_mb": 182.1796875,
-    "footprint_mb": 0.5927963256835938
+    "per_iter_ms": 17.6039678,
+    "wall_time_s": 0.27,
+    "max_rss_mb": 181.9375,
+    "footprint_mb": 0.5894775390625
   },
   "helios_cpu": {
-    "per_iter_ms": 24.1783276,
+    "per_iter_ms": 24.866025,
     "wall_time_s": 0.17,
-    "max_rss_mb": 40.625,
-    "footprint_mb": 0.5927963256835938
+    "max_rss_mb": 39.72265625,
+    "footprint_mb": 0.5894775390625
   },
   "python_numpy": {
-    "per_iter_ms": 11.054314,
-    "wall_time_s": 0.18,
-    "max_rss_mb": 44.671875,
+    "per_iter_ms": 6.867845,
+    "wall_time_s": 0.14,
+    "max_rss_mb": 44.99609375,
     "footprint_mb": 33.0
   }
 }

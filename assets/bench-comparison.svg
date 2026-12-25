@@ -10,35 +10,35 @@
   </style></defs>
   <rect class="bg" width="1100" height="420" rx="14"/>
   <text x="32" y="40" class="title">Host Benchmark Comparison (N=512x512, 5 iters)</text>
-  <text x="32" y="62" class="sub">Measured on Linux x86_64 | Binary: 607.0 KB | External Runtime: 0 MB (Helios) vs 33.0 MB (NumPy pkg)</text>
+  <text x="32" y="62" class="sub">Measured on Linux x86_64 | Binary: 603.6 KB | External Runtime: 0 MB (Helios) vs 33.0 MB (NumPy pkg)</text>
   <rect class="panel" x="32" y="88" width="332" height="296" rx="10"/>
   <text x="50" y="118" class="h">Matmul Time / Iter (ms, lower is better)</text>
   <text x="50" y="156" class="lbl">Helios Vulkan GPU</text>
   <rect x="50" y="166" width="296" height="22" rx="4" fill="#21262d"/>
-  <rect x="50" y="166" width="173" height="22" rx="4" fill="#388bfd"/>
-  <text x="56" y="182" class="val">18.22 ms</text>
+  <rect x="50" y="166" width="162" height="22" rx="4" fill="#388bfd"/>
+  <text x="56" y="182" class="val">17.60 ms</text>
   <text x="50" y="228" class="lbl">Helios CPU (wgsl_simd)</text>
   <rect x="50" y="238" width="296" height="22" rx="4" fill="#21262d"/>
   <rect x="50" y="238" width="230" height="22" rx="4" fill="#3fb950"/>
-  <text x="56" y="254" class="val">24.18 ms</text>
+  <text x="56" y="254" class="val">24.87 ms</text>
   <text x="50" y="300" class="lbl">Python / NumPy</text>
   <rect x="50" y="310" width="296" height="22" rx="4" fill="#21262d"/>
-  <rect x="50" y="310" width="105" height="22" rx="4" fill="#f0883e"/>
-  <text x="56" y="326" class="val">11.05 ms</text>
+  <rect x="50" y="310" width="63" height="22" rx="4" fill="#f0883e"/>
+  <text x="56" y="326" class="val">6.87 ms</text>
   <rect class="panel" x="384" y="88" width="332" height="296" rx="10"/>
   <text x="402" y="118" class="h">Peak Memory / Max RSS (MB, lower is better)</text>
   <text x="402" y="156" class="lbl">Helios Vulkan GPU</text>
   <rect x="402" y="166" width="296" height="22" rx="4" fill="#21262d"/>
   <rect x="402" y="166" width="230" height="22" rx="4" fill="#388bfd"/>
-  <text x="408" y="182" class="val">182.18 MB</text>
+  <text x="408" y="182" class="val">181.94 MB</text>
   <text x="402" y="228" class="lbl">Helios CPU (wgsl_simd)</text>
   <rect x="402" y="238" width="296" height="22" rx="4" fill="#21262d"/>
-  <rect x="402" y="238" width="51" height="22" rx="4" fill="#3fb950"/>
-  <text x="408" y="254" class="val">40.62 MB</text>
+  <rect x="402" y="238" width="50" height="22" rx="4" fill="#3fb950"/>
+  <text x="408" y="254" class="val">39.72 MB</text>
   <text x="402" y="300" class="lbl">Python / NumPy</text>
   <rect x="402" y="310" width="296" height="22" rx="4" fill="#21262d"/>
   <rect x="402" y="310" width="56" height="22" rx="4" fill="#f0883e"/>
-  <text x="408" y="326" class="val">44.67 MB</text>
+  <text x="408" y="326" class="val">45.00 MB</text>
   <rect class="panel" x="736" y="88" width="332" height="296" rx="10"/>
   <text x="754" y="118" class="h">Deployable Footprint (MB, lower is better)</text>
   <text x="754" y="156" class="lbl">Helios Vulkan GPU</text>

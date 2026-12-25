@@ -25,7 +25,7 @@ A single `.hl` program compiles to a **607 KB** native ELF binary (`ldd` links o
 - [`src/physics_grid.hl`](src/physics_grid.hl): Compile-time SI unit validation (`Real<meter>`, `Real<second>`, `Real<celsius>`, `Real<kelvin>`, `Real<radian>`) for physical coupling matrices. Mixing incompatible units fails at compile time.
 - [`src/gpu_grid.hl`](src/gpu_grid.hl): Weighted multi-device dispatch via `std::gpu::matmul_multi_device` with deterministic fallback to `std::gpu::matmul` (`wgsl_simd`), plus a CPU oracle and `max_abs_diff` verifier.
 - [`src/main.hl`](src/main.hl): End-to-end driver, `std::linalg::trace` parity verification, native `std::chart::subplots` SVG generation (`assets/device-throughput.svg`), and unit tests (`helios test src/main.hl`).
-- [`src/bench.hl`](src/bench.hl): Benchmark harness used by `./scripts/verify_all.sh`.
+- [`bench/bench.hl`](bench/bench.hl) & [`bench/bench_numpy.py`](bench/bench_numpy.py): Benchmark harnesses used by `./scripts/verify_all.sh`.
 
 ```rust
 // Compile-time SI unit validation: mixing meter and second is a compile error.

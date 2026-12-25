@@ -12,7 +12,7 @@ helios test src/main.hl
 echo "=== 2. Build Native Binaries ==="
 mkdir -p target assets
 helios build src/main.hl -o target/helios-vulkan-grid
-helios build src/bench.hl -o target/helios-bench
+helios build bench/bench.hl -o target/helios-bench
 
 echo "=== 3. Dynamic Link Audit (ldd) ==="
 ldd target/helios-vulkan-grid
@@ -51,7 +51,7 @@ run_and_measure() {
 
 VULKAN_STATS="$(run_and_measure "Helios Vulkan" env HELIOS_GPU_BACKEND=vulkan ./target/helios-bench "$N" "$ITERS")"
 CPU_STATS="$(run_and_measure "Helios CPU" env HELIOS_GPU_BACKEND=wgsl_simd ./target/helios-bench "$N" "$ITERS")"
-NUMPY_STATS="$(run_and_measure "Python NumPy" uv run --with numpy python3 scripts/bench_numpy.py "$N" "$ITERS")"
+NUMPY_STATS="$(run_and_measure "Python NumPy" uv run --with numpy python3 bench/bench_numpy.py "$N" "$ITERS")"
 
 BIN_BYTES="$(stat -c%s target/helios-bench)"
 NUMPY_PKG_DIR="$(uv run --with numpy python3 -c 'import numpy, os; print(os.path.dirname(numpy.__file__))')"
