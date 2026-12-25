@@ -1,5 +1,7 @@
 # The build of the platform.
 target/
+.helios/
+src/.helios/
 
 # The editor's noise.
 .DS_Store
